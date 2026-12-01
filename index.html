@@ -23,6 +23,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
   font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
 }
 h1,h2,h3,p,ul,ol{margin:0}
 button{font-family:inherit}
@@ -102,7 +103,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);ba
 /* preview */
 .preview{
   background:#fbfbf8;border:1px solid var(--line);border-radius:12px;padding:14px;
-  font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+  font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
   max-height:280px;overflow:auto;
 }
 .preview mark{border-radius:4px;padding:0 2px;color:inherit}
@@ -133,7 +134,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);ba
 }
 
 /* card builder */
-.builder{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+.builder{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:stretch}
 .field{display:block;margin-bottom:12px}
 .field > span{display:block;font-size:12.5px;font-weight:700;color:#40464a;margin-bottom:5px}
 .field > span em{font-style:normal;font-weight:500;color:#98a09b;margin-left:4px}
@@ -171,7 +172,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);ba
 .stage-note{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:#5c635e}
 
 /* plan */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .plan{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff}
 .plan.pro{border-color:var(--accent);box-shadow:0 6px 20px rgba(31,111,92,.08)}
 .plan h3{font-size:16px;font-weight:800;margin-bottom:2px}
@@ -450,6 +451,7 @@ footer a{color:var(--sub)}
         <div class="actions">
           <a class="btn primary" id="btnBuy" href="https://litt.ly/kkots2" target="_blank" rel="noopener">이용권 구매하기</a>
         </div>
+        <p class="msg good" id="proState" hidden>지금 이 브라우저에서 PRO를 쓰고 있습니다.</p>
         <div class="divider">이미 코드가 있다면</div>
         <div class="code-box">
           <input type="text" id="codeInput2" placeholder="이용권 코드" autocomplete="off">
@@ -1040,7 +1042,7 @@ footer a{color:var(--sub)}
       ctx.fillStyle = th.sub;
       ctx.font = "500 30px " + FONT;
       ctx.textAlign = "center";
-      ctx.fillText("왼쪽에 제품을 적으면 카드가 만들어집니다", W/2, 520);
+      ctx.fillText("제품을 입력하면 카드가 만들어집니다", W/2, 520);
       ctx.font = "500 26px " + FONT;
       ctx.fillStyle = th.sub;
       ctx.fillText("사진은 넣지 않아도 됩니다", W/2, 570);
@@ -1171,7 +1173,7 @@ footer a{color:var(--sub)}
       b.innerHTML = '<span class="dot" style="background:' + th.swatch + '"></span>' + th.name +
         (th.pro ? '<span class="lock">' + (store.pro ? "PRO" : "🔒") + "</span>" : "");
       b.addEventListener("click", function(){
-        if (th.pro && !store.pro) { openProModal("PRO 전용 배경입니다. 이용권을 열면 바로 쓸 수 있어요."); return; }
+        if (th.pro && !store.pro) { openProModal("PRO 전용 배경입니다", "이용권을 열면 바로 쓸 수 있습니다. 결제 후 받은 코드를 넣어 주세요."); return; }
         store.theme = key;
         save();
         renderThemes();
@@ -1311,12 +1313,15 @@ footer a{color:var(--sub)}
 
   function updateProUi(){
     $("#proPill").hidden = !store.pro;
+    var st = $("#proState");
+    if (st) st.hidden = !store.pro;
     updateQuota();
     renderThemes();
   }
 
-  function openProModal(msg){
+  function openProModal(title, msg){
     $("#proModal").hidden = false;
+    $("#modalTitle").textContent = title || "오늘 무료 저장 2장을 다 썼어요";
     $("#msg1").textContent = msg || "";
     $("#msg1").className = "msg";
     setTimeout(function(){ var i = $("#codeInput"); if (i) i.focus(); }, 60);
@@ -1373,7 +1378,7 @@ footer a{color:var(--sub)}
       return;
     }
     if (!store.pro && store.downloads.count >= FREE_LIMIT) {
-      openProModal("오늘 무료 저장 2장을 다 썼어요. PRO 이용권을 열면 제한 없이 저장할 수 있습니다.");
+      openProModal();
       return;
     }
     renderCard();
