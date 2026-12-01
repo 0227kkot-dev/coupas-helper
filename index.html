@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠파스 안전체크 | 쿠팡 파트너스 글 점검과 비교 카드</title>
+<meta name="description" content="쿠팡 파트너스 홍보 글의 대가성 문구와 위험 표현을 바로 점검하고, 1080×1080 비교 카드 이미지를 만들어 저장하는 무료 도구입니다. 글과 사진은 브라우저 밖으로 나가지 않습니다.">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 4v9c0 7-5 11.5-11 13C10 27.5 5 23 5 16V7z' fill='%231f6f5c'/%3E%3Cpath d='M10.5 16.2l3.6 3.6 7.2-7.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#191c20; --sub:#666d76; --line:#e5e6e2; --bg:#f6f7f4; --surface:#fff;
+  --accent:#1f6f5c; --accent-dark:#175a4a; --accent-weak:#e8f1ee;
+  --danger:#c0463b; --danger-weak:#fbecea; --warn:#b0741b; --warn-weak:#fdf3e2;
+  --ok:#1c7148;
+  --radius:16px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-family:inherit}
+a{color:var(--accent)}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(246,247,244,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:68px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand svg{width:30px;height:30px;flex:none}
+.brand strong{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.brand span{display:block;font-size:11.5px;color:var(--sub);line-height:1.4}
+.tabs{margin-left:auto;display:flex;gap:4px;background:#ecede9;padding:4px;border-radius:12px}
+.tab{border:0;background:transparent;padding:8px 15px;font-size:13.5px;font-weight:600;color:#5b625d;border-radius:9px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.pro-pill{background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:99px}
+
+/* page */
+.view{padding-bottom:70px}
+.page-head{padding:32px 0 20px}
+.page-head h1{font-size:25px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.page-head p{color:var(--sub);font-size:14px;max-width:640px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card h2{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.counter{font-size:11.5px;color:var(--sub);white-space:nowrap}
+.muted{color:var(--sub);font-size:12.5px;line-height:1.6}
+
+/* inputs */
+textarea,input[type=text]{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+  font-family:inherit;font-size:14px;line-height:1.65;color:var(--ink);background:#fcfcfa;
+}
+textarea{min-height:210px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-weak)}
+::placeholder{color:#a6aca8}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{
+  font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s;
+}
+.btn:hover{background:#f4f5f1}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--sub)}
+.btn.ghost:hover{background:#eff1ec;color:var(--ink)}
+.btn.big{width:100%;padding:13px;font-size:14.5px;border-radius:12px}
+.btn.small{padding:7px 11px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* score */
+.score-row{display:flex;align-items:center;gap:18px}
+.score-num{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;min-width:76px}
+.score-side{min-width:0}
+.status{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#eceee9;color:#5b625d;margin-bottom:5px}
+.status.ok{background:#e5f2ea;color:var(--ok)}
+.status.warn{background:var(--warn-weak);color:#8a5a11}
+.status.danger{background:var(--danger-weak);color:#9c3128}
+#scoreDesc{font-size:13px;color:var(--sub);line-height:1.5}
+.bar{height:7px;background:#edeeea;border-radius:99px;overflow:hidden;margin:16px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease,background .2s}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mini-item{background:#fafbf8;border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.mini-item span{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-item b{display:block;font-size:13px;font-weight:700;margin-top:1px}
+.mini-item.ok b{color:var(--ok)}
+.mini-item.warn b{color:#8a5a11}
+.mini-item.danger b{color:#9c3128}
+
+/* preview */
+.preview{
+  background:#fbfbf8;border:1px solid var(--line);border-radius:12px;padding:14px;
+  font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+  max-height:280px;overflow:auto;
+}
+.preview mark{border-radius:4px;padding:0 2px;color:inherit}
+.preview mark.danger{background:#f8d9d5;box-shadow:inset 0 -2px 0 #dc9d95}
+.preview mark.warn{background:#fbeccd;box-shadow:inset 0 -2px 0 #e0c184}
+
+/* findings */
+.findings{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.finding{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.finding.danger{border-color:var(--danger)}
+.finding.warn{border-color:#d99a34}
+.finding.ok{border-color:#4f9a78}
+.finding.info{border-color:#c3c8c4}
+.finding b{font-size:13.5px;font-weight:700;display:block}
+.finding p{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font-size:11.5px;background:#f1f2ee;border:1px solid var(--line);color:#4c5350;padding:1px 8px;border-radius:99px}
+.finding.danger .chip{background:var(--danger-weak);border-color:#f1d6d2;color:#8f2f26}
+.finding.warn .chip{background:var(--warn-weak);border-color:#f2e0c2;color:#7d5210}
+.empty-state{font-size:13px;color:var(--sub);padding:8px 0}
+
+/* tips */
+.tips{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px}
+.tips li{display:flex;gap:9px;font-size:13px;line-height:1.6;color:#3c4245}
+.tips li i{
+  flex:none;width:18px;height:18px;border-radius:50%;background:var(--accent-weak);color:var(--accent);
+  font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+
+/* card builder */
+.builder{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+.field{display:block;margin-bottom:12px}
+.field > span{display:block;font-size:12.5px;font-weight:700;color:#40464a;margin-bottom:5px}
+.field > span em{font-style:normal;font-weight:500;color:#98a09b;margin-left:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.product{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fcfcfa}
+.product-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.product-head b{font-size:12.5px;font-weight:800;color:#3c4245}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--accent-weak);color:var(--accent);font-size:11px;font-weight:800;margin-right:7px}
+.photo-row{display:flex;align-items:center;gap:10px;margin-top:2px}
+.upload{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#4c5350;
+  border:1px dashed #cfd4ce;background:#fff;border-radius:9px;padding:7px 11px;cursor:pointer;
+}
+.upload:hover{border-color:var(--accent);color:var(--accent)}
+.thumb{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.linkish{background:none;border:0;color:var(--sub);font-size:11.5px;text-decoration:underline;cursor:pointer;padding:0}
+.switch-row{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:13px;font-weight:600}
+.switch{position:relative;display:inline-block;width:40px;height:22px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#d8dad4;border-radius:99px;transition:.2s;cursor:pointer}
+.switch i::after{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked + i{background:var(--accent)}
+.switch input:checked + i::after{transform:translateX(18px)}
+
+.themes{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.theme{
+  display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer;color:#3c4245;
+}
+.theme.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-weak)}
+.theme .dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.theme .lock{font-size:10px;color:var(--sub);font-weight:700}
+.stage{background:#e9e8e2;border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:sticky;top:88px}
+#cardCanvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 28px rgba(24,28,22,.14);background:#fff}
+.stage-note{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:#5c635e}
+
+/* plan */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plan{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff}
+.plan.pro{border-color:var(--accent);box-shadow:0 6px 20px rgba(31,111,92,.08)}
+.plan h3{font-size:16px;font-weight:800;margin-bottom:2px}
+.plan .price{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:8px 0 12px}
+.plan .price small{font-size:13px;font-weight:600;color:var(--sub);margin-left:4px}
+.plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#3c4245}
+.plan li::before{content:"✓";color:var(--accent);font-weight:800;margin-right:7px}
+.plan li.off{color:#a0a6a1}
+.plan li.off::before{content:"—";color:#c3c8c3}
+.code-box{display:flex;gap:8px;margin-top:12px}
+.code-box input{flex:1;text-transform:uppercase}
+.msg{font-size:12.5px;margin-top:8px;min-height:18px}
+.msg.err{color:#a4342a}
+.msg.good{color:var(--ok)}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(16,20,17,.48);backdrop-filter:blur(3px);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:20px;max-width:430px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}
+.modal h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.modal p{font-size:13.5px;color:var(--sub);line-height:1.65}
+.modal .price-line{display:flex;align-items:baseline;justify-content:space-between;background:#f7f8f5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0}
+.modal .price-line b{font-size:18px;font-weight:800}
+.modal .price-line span{font-size:12.5px;color:var(--sub)}
+.modal .actions{margin-top:4px}
+.modal .close{background:none;border:0;color:var(--sub);font-size:12.5px;cursor:pointer;padding:6px 0;text-decoration:underline}
+.divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:#a3a9a4;font-size:11.5px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  background:#20261f;color:#fff;font-size:13px;font-weight:600;padding:11px 18px;border-radius:11px;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);transition:.25s;z-index:80;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 40px;color:var(--sub);font-size:12px;line-height:1.7}
+footer a{color:var(--sub)}
+
+@media (max-width:920px){
+  .layout,.builder{grid-template-columns:1fr}
+  .stage{position:static}
+  .mini{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr}
+  .page-head h1{font-size:22px}
+}
+@media (max-width:620px){
+  .bar{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}
+  .tabs{width:100%;margin-left:0;justify-content:space-between}
+  .tab{flex:1;text-align:center;padding:8px 6px;font-size:13px}
+  .topbar{position:static}
+  .pro-pill{margin-left:auto}
+  .grid2{grid-template-columns:1fr}
+  .card{padding:16px}
+  .score-num{font-size:46px;min-width:64px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v9c0 7-5 11.5-11 13C10 27.5 5 23 5 16V7z" fill="#1f6f5c"/><path d="M10.5 16.2l3.6 3.6 7.2-7.4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text">
+        <strong>쿠파스 안전체크</strong>
+        <span>쿠팡 파트너스 글 점검 · 비교 카드</span>
+      </span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="메뉴">
+      <button class="tab active" data-tab="check">문구 점검</button>
+      <button class="tab" data-tab="card">비교 카드</button>
+      <button class="tab" data-tab="pro">이용권</button>
+    </nav>
+    <span class="pro-pill" id="proPill" hidden>PRO</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 문구 점검 -->
+  <section class="view" id="view-check">
+    <div class="page-head">
+      <h1>올리기 전에 3초 점검</h1>
+      <p>대가성 문구와 저품질 위험 표현을 바로 확인합니다. 붙여넣은 글은 브라우저 안에서만 처리되고 어디로도 전송되지 않습니다.</p>
+    </div>
+
+    <div class="layout">
+      <div class="col">
+        <div class="card">
+          <div class="card-head">
+            <h2>홍보 글</h2>
+            <span class="counter" id="charCount">0자</span>
+          </div>
+          <textarea id="postText" spellcheck="false" placeholder="블로그, 스레드, 인스타에 올릴 홍보 글을 그대로 붙여넣어 보세요."></textarea>
+          <div class="actions">
+            <button class="btn primary" id="btnInsertEnd">대가성 문구 넣기</button>
+            <button class="btn" id="btnInsertTop">맨 위에 넣기</button>
+            <button class="btn ghost" id="btnSample">예시 보기</button>
+            <button class="btn ghost" id="btnClear">지우기</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>표시된 곳</h2>
+            <span class="counter">빨강 위험 · 주황 주의</span>
+          </div>
+          <div class="preview" id="preview"><span class="muted">붙여넣은 글이 여기에 표시됩니다.</span></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="score-row">
+            <div class="score-num" id="scoreNum">–</div>
+            <div class="score-side">
+              <span class="status" id="statusPill">점검 전</span>
+              <p id="scoreDesc">글을 붙여넣으면 바로 점검합니다.</p>
+            </div>
+          </div>
+          <div class="bar"><i id="scoreBar"></i></div>
+          <div class="mini">
+            <div class="mini-item" data-mini="disclosure"><span>대가성 문구</span><b>–</b></div>
+            <div class="mini-item" data-mini="claim"><span>과장 표현</span><b>–</b></div>
+            <div class="mini-item" data-mini="quality"><span>저품질 요소</span><b>–</b></div>
+            <div class="mini-item" data-mini="link"><span>링크</span><b>–</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>점검 결과</h2></div>
+          <ul class="findings" id="findings">
+            <li class="empty-state">아직 점검한 글이 없습니다.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>고치는 팁</h2></div>
+          <ul class="tips" id="tips">
+            <li><i>1</i><span>대가성 문구는 글 맨 위나 맨 아래에 한 번만, 문장 그대로 넣으면 됩니다.</span></li>
+            <li><i>2</i><span>가격과 효과는 확인한 시점과 조건을 함께 적을수록 안전합니다.</span></li>
+            <li><i>3</i><span>사진과 직접 쓴 후기가 있으면 링크만 있는 글보다 노출에 유리합니다.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 비교 카드 -->
+  <section class="view" id="view-card" hidden>
+    <div class="page-head">
+      <h1>비교 카드 만들기</h1>
+      <p>제품 두세 개를 적으면 1080×1080 카드가 바로 만들어집니다. 사진을 넣지 않아도 깔끔한 기본 카드로 나옵니다.</p>
+    </div>
+
+    <div class="builder">
+      <div class="col">
+        <div class="card">
+          <div class="card-head"><h2>카드 내용</h2><span class="counter">1080 × 1080</span></div>
+
+          <label class="field">
+            <span>카드 제목</span>
+            <input type="text" id="cardTitle" maxlength="40" placeholder="예: 청소기, 뭐가 나을까">
+          </label>
+
+          <div class="product" data-product="1">
+            <div class="product-head"><b><span class="rank">1</span>제품 1</b></div>
+            <label class="field"><span>제품명</span><input type="text" id="p1-name" maxlength="30" placeholder="예: 가벼운 무선 청소기"></label>
+            <div class="grid2">
+              <label class="field"><span>가격</span><input type="text" id="p1-price" inputmode="numeric" placeholder="예: 12900"></label>
+              <label class="field"><span>추천 대상<em>선택</em></span><input type="text" id="p1-target" maxlength="20" placeholder="예: 원룸"></label>
+            </div>
+            <label class="field"><span>장점 한 줄</span><input type="text" id="p1-benefit" maxlength="46" placeholder="예: 1.2kg이라 계단 청소가 편해요"></label>
+            <div class="photo-row">
+              <label class="upload"><input type="file" accept="image/*" data-img="1" hidden>사진 넣기</label>
+              <img class="thumb" data-thumb="1" alt="" hidden>
+              <button type="button" class="linkish" data-clear-img="1" hidden>빼기</button>
+            </div>
+          </div>
+
+          <div class="product" data-product="2">
+            <div class="product-head"><b><span class="rank">2</span>제품 2</b></div>
+            <label class="field"><span>제품명</span><input type="text" id="p2-name" maxlength="30" placeholder="예: 흡입력 큰 유선 청소기"></label>
+            <div class="grid2">
+              <label class="field"><span>가격</span><input type="text" id="p2-price" inputmode="numeric" placeholder="예: 34000"></label>
+              <label class="field"><span>추천 대상<em>선택</em></span><input type="text" id="p2-target" maxlength="20" placeholder="예: 아이 있는 집"></label>
+            </div>
+            <label class="field"><span>장점 한 줄</span><input type="text" id="p2-benefit" maxlength="46" placeholder="예: 먼지통이 커서 한 번에 끝나요"></label>
+            <div class="photo-row">
+              <label class="upload"><input type="file" accept="image/*" data-img="2" hidden>사진 넣기</label>
+              <img class="thumb" data-thumb="2" alt="" hidden>
+              <button type="button" class="linkish" data-clear-img="2" hidden>빼기</button>
+            </div>
+          </div>
+
+          <div class="product" data-product="3" hidden>
+            <div class="product-head"><b><span class="rank">3</span>제품 3</b></div>
+            <label class="field"><span>제품명</span><input type="text" id="p3-name" maxlength="30" placeholder="예: 핸디형 미니 청소기"></label>
+            <div class="grid2">
+              <label class="field"><span>가격</span><input type="text" id="p3-price" inputmode="numeric" placeholder="예: 9800"></label>
+              <label class="field"><span>추천 대상<em>선택</em></span><input type="text" id="p3-target" maxlength="20" placeholder="예: 차량용"></label>
+            </div>
+            <label class="field"><span>장점 한 줄</span><input type="text" id="p3-benefit" maxlength="46" placeholder="예: 틈새와 키보드 청소에 좋아요"></label>
+            <div class="photo-row">
+              <label class="upload"><input type="file" accept="image/*" data-img="3" hidden>사진 넣기</label>
+              <img class="thumb" data-thumb="3" alt="" hidden>
+              <button type="button" class="linkish" data-clear-img="3" hidden>빼기</button>
+            </div>
+          </div>
+
+          <button class="btn small" id="btnToggleThird">제품 3개로 늘리기</button>
+
+          <div class="switch-row">
+            <label class="switch"><input type="checkbox" id="showDisclosure" checked><i></i></label>
+            <span>카드 아래에 대가성 문구 넣기</span>
+          </div>
+          <label class="field" id="disclosureField">
+            <input type="text" id="disclosureText" maxlength="90" value="쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+          </label>
+
+          <label class="field" style="margin-top:14px"><span>배경</span></label>
+          <div class="themes" id="themes"></div>
+        </div>
+
+        <div class="card">
+          <button class="btn primary big" id="btnDownload">PNG로 저장하기</button>
+          <p class="muted" id="quotaText" style="margin-top:10px">오늘 무료 저장 2장 중 0장 사용</p>
+          <div class="actions">
+            <button class="btn ghost small" id="btnFillSample">예시로 채우기</button>
+            <button class="btn ghost small" id="btnResetCard">내용 지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="stage">
+          <canvas id="cardCanvas" width="1080" height="1080" aria-label="비교 카드 미리보기"></canvas>
+          <div class="stage-note">
+            <span>미리보기 그대로 저장됩니다.</span>
+            <span id="stageCount">제품 0개</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이용권 -->
+  <section class="view" id="view-pro" hidden>
+    <div class="page-head">
+      <h1>무료와 PRO</h1>
+      <p>문구 점검은 계속 무료입니다. 비교 카드는 하루 2장까지 무료로 저장하고, 그 뒤로는 PRO 이용권으로 제한 없이 저장합니다.</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>무료</h3>
+        <div class="price">0원</div>
+        <ul>
+          <li>대가성 문구·위험 표현 점검 무제한</li>
+          <li>비교 카드 미리보기 무제한</li>
+          <li>비교 카드 저장 하루 2장</li>
+          <li>기본 배경 2종</li>
+          <li class="off">PRO 전용 배경</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>PRO 이용권</h3>
+        <div class="price">4,900원</div>
+        <ul>
+          <li>비교 카드 저장 제한 없음</li>
+          <li>PRO 전용 배경 2종</li>
+          <li>이용권 코드는 이 브라우저에 기억됩니다</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" id="btnBuy" href="https://litt.ly/kkots2" target="_blank" rel="noopener">이용권 구매하기</a>
+        </div>
+        <div class="divider">이미 코드가 있다면</div>
+        <div class="code-box">
+          <input type="text" id="codeInput2" placeholder="이용권 코드" autocomplete="off">
+          <button class="btn" id="btnRedeem2">등록</button>
+        </div>
+        <p class="msg" id="msg2"></p>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:18px">결제는 리틀리 상점에서 이루어집니다. 이 페이지는 결제 정보를 받지 않습니다.</p>
+  </section>
+
+  <footer>
+    <p>이 도구는 참고용입니다. 최종 판단은 쿠팡 파트너스 운영정책과 공정거래위원회 표시·광고 심사지침을 직접 확인해 주세요.</p>
+    <p>모든 처리는 방문자의 브라우저 안에서 이루어지며, 글과 사진은 서버로 전송되지 않습니다.</p>
+  </footer>
+</main>
+
+<!-- PRO 모달 -->
+<div class="overlay" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">오늘 무료 저장 2장을 다 썼어요</h3>
+    <p>비교 카드 저장은 하루 2장까지 무료입니다. PRO 이용권을 열면 제한 없이 저장할 수 있어요.</p>
+    <div class="price-line"><b>PRO 이용권</b><span>4,900원</span></div>
+    <div class="actions">
+      <a class="btn primary" href="https://litt.ly/kkots2" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">이용권 구매하기</a>
+      <button class="btn" id="btnLater">나중에</button>
+    </div>
+    <div class="divider">이용권 코드 등록</div>
+    <div class="code-box">
+      <input type="text" id="codeInput" placeholder="이용권 코드" autocomplete="off">
+      <button class="btn" id="btnRedeem">등록</button>
+    </div>
+    <p class="msg" id="msg1"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- 저장소 ---------- */
+  var LS_KEY = "coupas_guard_v1";
+  var FREE_LIMIT = 2;
+  var PRO_CODES = ["TOMATO-PRO-2026"];
+  var DISC_DEFAULT = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  var store = (function(){
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch(e){ s = {}; }
+    if (!s.downloads || s.downloads.date !== todayKey()) s.downloads = { date: todayKey(), count: 0 };
+    s.pro = !!s.pro;
+    s.code = s.code || "";
+    s.theme = s.theme || "light";
+    return s;
+  })();
+
+  function save(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){}
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- 탭 ---------- */
+  function setTab(name){
+    $$(".tab").forEach(function(b){ b.classList.toggle("active", b.dataset.tab === name); });
+    ["check", "card", "pro"].forEach(function(v){
+      $("#view-" + v).hidden = (v !== name);
+    });
+    if (name === "card") renderCard();
+    if (history.replaceState) history.replaceState(null, "", "#" + name);
+  }
+  $$(".tab").forEach(function(b){
+    b.addEventListener("click", function(){ setTab(b.dataset.tab); });
+  });
+
+  /* ---------- 점검 규칙 ---------- */
+  var CLAIM_RULES = [
+    { level:"danger", group:"claim", title:"최저가 보장 표현",
+      tip:"가격은 자주 바뀝니다. '제가 살 때 12,900원'처럼 확인한 시점과 금액을 적으면 안전해요.",
+      re:/최저가\s*보장|전국\s*최저가|업계\s*최저가|무조건\s*최저가|최저가\s*아님이\s*없/g },
+    { level:"danger", group:"claim", title:"효과 100% 단정",
+      tip:"효과는 사람마다 다릅니다. '저는 만족했어요'처럼 개인 경험으로 바꿔 주세요.",
+      re:/100\s*%\s*(효과|만족|보장|재구매)|효과\s*100\s*%|완벽\s*보장/g },
+    { level:"danger", group:"claim", title:"건강·의료 효능 단정",
+      tip:"건강 관련 제품은 효능을 단정하면 표시·광고 규정에 걸립니다. 사용감과 후기만 적어 주세요.",
+      re:/완치|치료\s*(보장|효과|됩니다)|병이\s*낫|부작용\s*(이\s*)?(없|전혀)|다이어트\s*(보장|성공)/g },
+    { level:"danger", group:"claim", title:"화장품 기능성 단정",
+      tip:"기능성 화장품은 심사받은 범위 안에서만 표현할 수 있어요. '촉촉했다' 같은 사용감 위주로 쓰세요.",
+      re:/주름\s*(개선|제거)|미백\s*효과|탈모\s*(방지|치료)|여드름\s*(치료|완치)/g },
+    { level:"warn", group:"claim", title:"구매를 재촉하는 표현",
+      tip:"'무조건 사세요'보다 어떤 상황에 맞는 제품인지 적어 주면 읽는 사람이 판단하기 쉬워요.",
+      re:/무조건\s*(사|구매|써|드세요)|필수템|인생템|안\s*사면\s*후회|지금\s*안\s*사면/g },
+    { level:"warn", group:"claim", title:"근거 없는 1위·최고",
+      tip:"1위나 최고라는 말은 근거를 함께 적어야 합니다. 판매 순위는 기준과 시점을 밝혀 주세요.",
+      re:/(국내|전국|판매)\s*1위|최고\s*(품질|성능)|업계\s*최고|국내\s*유일|유일무이/g },
+    { level:"warn", group:"claim", title:"과장된 형용사",
+      tip:"'역대급', '미쳤다'는 과장 광고로 보일 수 있어요. 실제로 써 보고 느낀 점으로 바꿔 주세요.",
+      re:/역대급|미쳤|레전드|핵\s*가성비|가성비\s*끝판왕/g },
+    { level:"warn", group:"quality", title:"가격 과장",
+      tip:"'반값', '공짜'는 실제 조건과 다르면 문제가 됩니다. 정확한 금액과 조건을 적어 주세요.",
+      re:/반값|공짜로|무료로\s*드립니다|거의\s*공짜/g }
+  ];
+
+  function collectHits(text, re){
+    var out = [], m, rx = new RegExp(re.source, "g");
+    while ((m = rx.exec(text)) !== null) {
+      out.push({ start: m.index, end: m.index + m[0].length, text: m[0] });
+      if (m[0].length === 0) rx.lastIndex++;
+      if (out.length > 40) break;
+    }
+    return out;
+  }
+
+  var EMOJI_RE = /[\u2600-\u27BF\u2B00-\u2BFF\uFE0F]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g;
+
+  function scan(text){
+    var findings = [];
+    var t = text || "";
+    var hasPartners = /쿠팡\s*파트너스/.test(t);
+    var hasFee = /수수료|제공\s*받|제공받/.test(t);
+
+    if (hasPartners && hasFee) {
+      findings.push({ group:"disclosure", level:"ok", title:"대가성 문구가 들어 있습니다",
+        detail:"쿠팡 파트너스 활동과 수수료 고지가 함께 적혀 있어요.", hits:[] });
+    } else if (hasPartners) {
+      findings.push({ group:"disclosure", level:"warn", title:"대가성 문구가 조금 부족합니다",
+        detail:"'쿠팡 파트너스'는 적혀 있지만 수수료를 받는다는 안내가 빠졌어요. 아래 버튼으로 한 번에 넣을 수 있습니다.",
+        hits: collectHits(t, /쿠팡\s*파트너스/g) });
+    } else {
+      findings.push({ group:"disclosure", level:"danger", title:"대가성 문구가 없습니다",
+        detail:"경제적 대가를 받고 쓴 글이라는 사실을 밝히는 문구가 필요합니다. 아래 버튼으로 한 번에 넣을 수 있어요.",
+        hits: [] });
+    }
+
+    CLAIM_RULES.forEach(function(rule){
+      var hits = collectHits(t, rule.re);
+      if (!hits.length) return;
+      var words = [];
+      hits.forEach(function(h){ if (words.indexOf(h.text) === -1) words.push(h.text); });
+      findings.push({
+        group: rule.group, level: rule.level, title: rule.title,
+        detail: rule.tip + " (" + hits.length + "곳)", hits: hits, words: words
+      });
+    });
+
+    /* 저품질 요소 */
+    var symHits = collectHits(t, /([!?~^★☆♥♡▶◆■●※])\1{2,}/g);
+    if (symHits.length) {
+      findings.push({ group:"quality", level:"warn", title:"특수문자를 이어 썼습니다",
+        detail:"같은 기호를 3번 이상 붙인 곳이 " + symHits.length + "군데 있어요. 한 번씩만 써도 글이 훨씬 깔끔해 보입니다.",
+        hits: symHits, words: symHits.map(function(h){ return h.text; }).slice(0,3) });
+    }
+
+    var laughHits = collectHits(t, /[ㅋㅎㅠㅜ]{5,}/g);
+    if (laughHits.length) {
+      findings.push({ group:"quality", level:"warn", title:"자음 반복이 깁니다",
+        detail:"ㅋㅋㅋ, ㅠㅠ 같은 반복이 " + laughHits.length + "곳 있습니다. 두세 번이면 충분해요.",
+        hits: laughHits, words: laughHits.map(function(h){ return h.text; }).slice(0,3) });
+    }
+
+    var repeatHits = collectHits(t, /([가-힣a-zA-Z])\1{4,}/g);
+    if (repeatHits.length) {
+      findings.push({ group:"quality", level:"warn", title:"같은 글자를 길게 반복했습니다",
+        detail:"한 글자를 5번 이상 이어 쓴 곳이 " + repeatHits.length + "곳 있어요.",
+        hits: repeatHits, words: repeatHits.map(function(h){ return h.text; }).slice(0,3) });
+    }
+
+    var emojis = t.match(EMOJI_RE) || [];
+    if (emojis.length > 12) {
+      findings.push({ group:"quality", level:"warn", title:"이모지가 많습니다",
+        detail:"이모지가 " + emojis.length + "개 들어 있습니다. 문장마다 하나 정도면 읽기 편해요.",
+        hits: [], words: [] });
+    }
+
+    var blankHits = collectHits(t, /\n{4,}/g);
+    if (blankHits.length) {
+      findings.push({ group:"quality", level:"warn", title:"줄바꿈이 과합니다",
+        detail:"빈 줄이 3줄 넘게 이어지는 곳이 " + blankHits.length + "군데 있습니다.",
+        hits: blankHits, words: [] });
+    }
+
+    var links = t.match(/https?:\/\/[^\s)>\]]+/g) || [];
+    if (links.length >= 4) {
+      findings.push({ group:"quality", level:"warn", title:"링크를 여러 개 나열했습니다",
+        detail:"링크가 " + links.length + "개 있습니다. 링크를 몰아 붙이면 저품질로 보기 쉬워요. 글 중간에 자연스럽게 하나씩 넣어 주세요.",
+        hits: [], words: [] });
+    }
+
+    if (links.length && t.trim().length < 60) {
+      findings.push({ group:"quality", level:"warn", title:"내용 없이 링크만 있습니다",
+        detail:"글자 수가 " + t.trim().length + "자입니다. 어떤 제품인지, 왜 골랐는지 두세 줄만 더 적어 주세요.",
+        hits: [], words: [] });
+    }
+
+    /* 링크 */
+    var partnerLinks = links.filter(function(u){ return /link\.coupang\.com/.test(u); });
+    var directLinks = links.filter(function(u){ return /coupang\.com/.test(u) && !/link\.coupang\.com/.test(u); });
+
+    if (directLinks.length) {
+      findings.push({ group:"link", level:"warn", title:"쿠팡 직링크가 섞여 있습니다",
+        detail:"수수료는 파트너스에서 발급한 link.coupang.com 링크로만 잡힙니다. 글에 넣을 링크는 파트너스에서 다시 복사해 주세요.",
+        hits: collectHits(t, /https?:\/\/[^\s)>\]]*coupang\.com[^\s)>\]]*/g), words: directLinks.slice(0,2) });
+    } else if (partnerLinks.length) {
+      findings.push({ group:"link", level:"ok", title:"파트너스 링크가 있습니다",
+        detail:"link.coupang.com 링크가 " + partnerLinks.length + "개 들어 있습니다.", hits: [] });
+    } else if (!links.length) {
+      findings.push({ group:"link", level:"info", title:"링크가 아직 없습니다",
+        detail:"파트너스 링크를 넣기 전 초안이라면 그대로 두셔도 됩니다.", hits: [] });
+    } else {
+      findings.push({ group:"link", level:"info", title:"외부 링크만 있습니다",
+        detail:"쿠팡 파트너스 링크가 아닌 주소가 " + links.length + "개 있습니다. 수수료가 잡히는 링크인지 확인해 주세요.", hits: [] });
+    }
+
+    /* 점수 */
+    var score = 100, missing = false;
+    findings.forEach(function(f){
+      if (f.group === "disclosure" && f.level === "danger") { score -= 42; missing = true; }
+      else if (f.level === "danger") score -= 26;
+      else if (f.level === "warn") score -= 9;
+    });
+    score = Math.max(0, Math.min(100, score));
+
+    var status = missing ? "위험" : (score >= 85 ? "안전" : (score >= 60 ? "주의" : "위험"));
+    return { findings: findings, score: score, status: status, missing: missing };
+  }
+
+  /* ---------- 점검 화면 그리기 ---------- */
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function groupStatus(findings, g){
+    var items = findings.filter(function(f){ return f.group === g; });
+    if (!items.length) return { cls:"", text:"–" };
+    if (items.some(function(f){ return f.level === "danger"; })) return { cls:"danger", text:"위험" };
+    if (items.some(function(f){ return f.level === "warn"; })) return { cls:"warn", text:"주의" };
+    if (items.some(function(f){ return f.level === "info"; })) return { cls:"", text:"참고" };
+    return { cls:"ok", text:"통과" };
+  }
+
+  function renderPreview(text, findings){
+    var box = $("#preview");
+    if (!text.trim()) {
+      box.innerHTML = '<span class="muted">붙여넣은 글이 여기에 표시됩니다.</span>';
+      return;
+    }
+    var marks = [];
+    findings.forEach(function(f){
+      if (f.level === "ok" || f.level === "info" || !f.hits) return;
+      f.hits.forEach(function(h){ marks.push({ start:h.start, end:h.end, level:f.level }); });
+    });
+    marks.sort(function(a,b){ return a.start - b.start || b.end - a.end; });
+    var merged = [];
+    marks.forEach(function(mk){
+      var last = merged[merged.length-1];
+      if (last && mk.start < last.end) {
+        last.end = Math.max(last.end, mk.end);
+        if (mk.level === "danger") last.level = "danger";
+      } else merged.push({ start:mk.start, end:mk.end, level:mk.level });
+    });
+
+    var view = text.slice(0, 4000);
+    var out = "", pos = 0;
+    merged.forEach(function(m){
+      var s = Math.min(m.start, view.length), e = Math.min(m.end, view.length);
+      if (e <= pos) return;
+      if (s > pos) out += esc(view.slice(pos, s));
+      out += '<mark class="' + m.level + '">' + esc(view.slice(Math.max(s,pos), e)) + "</mark>";
+      pos = e;
+    });
+    out += esc(view.slice(pos));
+    if (text.length > 4000) out += '\n\n<span class="muted">…앞부분 4,000자만 표시합니다.</span>';
+    box.innerHTML = out;
+  }
+
+  var lastResult = null;
+
+  function runCheck(){
+    var text = $("#postText").value;
+    $("#charCount").textContent = text.length.toLocaleString("ko-KR") + "자";
+
+    if (!text.trim()) {
+      $("#scoreNum").textContent = "–";
+      $("#scorePillReset");
+      var pill = $("#statusPill");
+      pill.textContent = "점검 전"; pill.className = "status";
+      $("#scoreDesc").textContent = "글을 붙여넣으면 바로 점검합니다.";
+      $("#scoreBar").style.width = "0%";
+      $("#scoreBar").style.background = "var(--accent)";
+      $$(".mini-item").forEach(function(el){
+        el.className = "mini-item";
+        el.querySelector("b").textContent = "–";
+      });
+      $("#findings").innerHTML = '<li class="empty-state">아직 점검한 글이 없습니다.</li>';
+      $("#tips").innerHTML =
+        '<li><i>1</i><span>대가성 문구는 글 맨 위나 맨 아래에 한 번만, 문장 그대로 넣으면 됩니다.</span></li>' +
+        '<li><i>2</i><span>가격과 효과는 확인한 시점과 조건을 함께 적을수록 안전합니다.</span></li>' +
+        '<li><i>3</i><span>사진과 직접 쓴 후기가 있으면 링크만 있는 글보다 노출에 유리합니다.</span></li>';
+      renderPreview("", []);
+      lastResult = null;
+      return;
+    }
+
+    var res = scan(text);
+    lastResult = res;
+
+    var num = $("#scoreNum");
+    num.textContent = String(res.score);
+    num.style.color = res.status === "안전" ? "var(--ok)" : (res.status === "주의" ? "#8a5a11" : "var(--danger)");
+
+    var pill = $("#statusPill");
+    pill.textContent = res.status;
+    pill.className = "status " + (res.status === "안전" ? "ok" : (res.status === "주의" ? "warn" : "danger"));
+
+    var desc = "";
+    if (res.missing) desc = "대가성 문구를 넣으면 점수가 바로 올라갑니다.";
+    else if (res.status === "안전") desc = "그대로 올려도 큰 문제는 없어 보입니다.";
+    else if (res.status === "주의") desc = "몇 군데만 고치면 훨씬 안전해집니다.";
+    else desc = "위험 표현이 많습니다. 아래 항목부터 고쳐 주세요.";
+    $("#scoreDesc").textContent = desc;
+
+    var bar = $("#scoreBar");
+    bar.style.width = res.score + "%";
+    bar.style.background = res.status === "안전" ? "var(--accent)" : (res.status === "주의" ? "#d99a34" : "var(--danger)");
+
+    $$(".mini-item").forEach(function(el){
+      var st = groupStatus(res.findings, el.dataset.mini);
+      el.className = "mini-item " + st.cls;
+      el.querySelector("b").textContent = st.text;
+    });
+
+    var order = { danger:0, warn:1, info:2, ok:3 };
+    var sorted = res.findings.slice().sort(function(a,b){ return order[a.level] - order[b.level]; });
+    var html = sorted.map(function(f){
+      var words = (f.words || []).slice(0, 4).map(function(w){
+        return '<span class="chip">' + esc(w) + "</span>";
+      }).join("");
+      return '<li class="finding ' + f.level + '">' +
+        "<b>" + esc(f.title) + "</b>" +
+        "<p>" + esc(f.detail) + "</p>" +
+        (words ? '<div class="chips">' + words + "</div>" : "") +
+        "</li>";
+    }).join("");
+    $("#findings").innerHTML = html;
+
+    var tips = [];
+    sorted.forEach(function(f){
+      if (f.level === "danger" || f.level === "warn") {
+        var line = f.detail.split(" (")[0];
+        if (tips.indexOf(line) === -1) tips.push(line);
+      }
+    });
+    if (!tips.length) tips.push("지금 내용은 그대로 써도 좋습니다. 올리기 전에 링크가 파트너스 링크인지 한 번만 확인해 주세요.");
+    if (!tips.some(function(x){ return x.indexOf("대가성") !== -1; })) {
+      tips.push("대가성 문구는 글 맨 위나 맨 아래에 한 번만, 문장 그대로 넣으면 됩니다.");
+    }
+    $("#tips").innerHTML = tips.slice(0, 6).map(function(t, i){
+      return "<li><i>" + (i+1) + "</i><span>" + esc(t) + "</span></li>";
+    }).join("");
+
+    renderPreview(text, res.findings);
+  }
+
+  var checkTimer = null;
+  $("#postText").addEventListener("input", function(){
+    clearTimeout(checkTimer);
+    checkTimer = setTimeout(runCheck, 120);
+  });
+
+  function insertDisclosure(atTop){
+    var ta = $("#postText");
+    var t = ta.value;
+    if (/쿠팡\s*파트너스/.test(t) && /수수료|제공\s*받/.test(t)) {
+      toast("이미 대가성 문구가 들어 있습니다.");
+      return;
+    }
+    var next;
+    if (atTop) next = DISC_DEFAULT + "\n\n" + t.replace(/^\s+/, "");
+    else next = (t.replace(/\s+$/, "") ? t.replace(/\s+$/, "") + "\n\n" : "") + DISC_DEFAULT;
+    ta.value = next;
+    runCheck();
+    ta.focus();
+    ta.setSelectionRange(next.length, next.length);
+    toast("대가성 문구를 넣었습니다.");
+  }
+  $("#btnInsertEnd").addEventListener("click", function(){ insertDisclosure(false); });
+  $("#btnInsertTop").addEventListener("click", function(){ insertDisclosure(true); });
+
+  $("#btnClear").addEventListener("click", function(){
+    $("#postText").value = "";
+    runCheck();
+    $("#postText").focus();
+  });
+
+  $("#btnSample").addEventListener("click", function(){
+    $("#postText").value =
+      "요즘 핫한 무선 청소기로 바꿨습니다. 가성비 최고!!\n" +
+      "이 가격이면 최저가 보장합니다 ㅋㅋㅋㅋㅋ\n" +
+      "무조건 사세요. 100% 만족 보장!\n\n" +
+      "1.2kg이라 계단 청소할 때 편했고, 먼지통이 작은 건 조금 아쉬웠어요.\n\n" +
+      "https://link.coupang.com/a/example";
+    runCheck();
+  });
+
+  /* ---------- 비교 카드 ---------- */
+  var canvas = $("#cardCanvas");
+  var ctx = canvas.getContext("2d");
+  var FONT = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+
+  var THEMES = {
+    light:    { name:"라이트", pro:false, bg:"#f7f7f4", card:"#ffffff", line:"#e7e7e1", ink:"#191c20", sub:"#6d7379", accent:"#1f6f5c", accentSoft:"#e8f1ee", chip:"#f2f3ef", shadow:"rgba(24,32,26,0.10)", swatch:"#f7f7f4" },
+    dark:     { name:"다크",   pro:false, bg:"#14181b", card:"#1d2327", line:"#2c343a", ink:"#f1f4f3", sub:"#9aa4a6", accent:"#7adfc0", accentSoft:"#22322f", chip:"#242c30", shadow:"rgba(0,0,0,0.45)", swatch:"#14181b" },
+    coral:    { name:"코랄",   pro:true,  bg:"#fff6f2", card:"#ffffff", line:"#f3e2da", ink:"#231a17", sub:"#7c6b64", accent:"#d2503c", accentSoft:"#fde9e3", chip:"#f8f0eb", shadow:"rgba(90,40,30,0.12)", swatch:"#d2503c" },
+    graphite: { name:"그래파이트", pro:true, bg:"#eff1f3", card:"#ffffff", line:"#dcdfe3", ink:"#15181c", sub:"#666d75", accent:"#2c3540", accentSoft:"#e9ecf0", chip:"#eef0f3", shadow:"rgba(20,25,30,0.14)", swatch:"#2c3540" }
+  };
+
+  var images = { 1:null, 2:null, 3:null };
+
+  function roundRect(c, x, y, w, h, r){
+    var rr = Math.min(r, w/2, h/2);
+    c.beginPath();
+    c.moveTo(x+rr, y);
+    c.lineTo(x+w-rr, y);
+    c.quadraticCurveTo(x+w, y, x+w, y+rr);
+    c.lineTo(x+w, y+h-rr);
+    c.quadraticCurveTo(x+w, y+h, x+w-rr, y+h);
+    c.lineTo(x+rr, y+h);
+    c.quadraticCurveTo(x, y+h, x, y+h-rr);
+    c.lineTo(x, y+rr);
+    c.quadraticCurveTo(x, y, x+rr, y);
+    c.closePath();
+  }
+
+  function breakLines(text, maxWidth){
+    var chars = Array.from(String(text || ""));
+    var out = [], cur = "";
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (ch === "\n") { out.push(cur); cur = ""; continue; }
+      var test = cur + ch;
+      if (ctx.measureText(test).width > maxWidth && cur) { out.push(cur); cur = ch; }
+      else cur = test;
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function fitLines(text, maxWidth, maxLines){
+    var lines = breakLines(text, maxWidth);
+    if (lines.length <= maxLines) return lines;
+    lines = lines.slice(0, maxLines);
+    var last = lines[maxLines-1];
+    while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
+    lines[maxLines-1] = last + "…";
+    return lines;
+  }
+
+  function priceLabel(v){
+    var s = String(v || "").trim();
+    if (!s) return "";
+    var digits = s.replace(/[^0-9]/g, "");
+    if (digits && /^[0-9,]+\s*원?$/.test(s)) return Number(digits).toLocaleString("ko-KR") + "원";
+    return s;
+  }
+
+  function collectProducts(){
+    var list = [];
+    [1,2,3].forEach(function(i){
+      var block = document.querySelector('[data-product="' + i + '"]');
+      if (block && block.hidden) return;
+      var name = ($("#p" + i + "-name") || {}).value || "";
+      var price = ($("#p" + i + "-price") || {}).value || "";
+      var benefit = ($("#p" + i + "-benefit") || {}).value || "";
+      var target = ($("#p" + i + "-target") || {}).value || "";
+      if (!name.trim() && !price.trim() && !benefit.trim() && !target.trim()) return;
+      list.push({ name:name.trim(), price:priceLabel(price), benefit:benefit.trim(), target:target.trim(), img:images[i] || null });
+    });
+    return list;
+  }
+
+  function drawThumb(img, x, y, size, index, th){
+    ctx.save();
+    roundRect(ctx, x, y, size, size, Math.round(size*0.16));
+    ctx.fillStyle = th.chip;
+    ctx.fill();
+    ctx.clip();
+    if (img) {
+      var s = Math.max(size/img.width, size/img.height);
+      ctx.drawImage(img, x + (size - img.width*s)/2, y + (size - img.height*s)/2, img.width*s, img.height*s);
+    } else {
+      ctx.fillStyle = th.accent;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "800 " + Math.round(size*0.34) + "px " + FONT;
+      ctx.fillText(String(index + 1).padStart(2, "0"), x + size/2, y + size/2 + 2);
+    }
+    ctx.restore();
+  }
+
+  function drawChip(label, value, x, y, th, fontSize, maxW){
+    ctx.font = "600 " + fontSize + "px " + FONT;
+    var labelW = ctx.measureText(label).width;
+    var valueW = Math.min(ctx.measureText(value).width, maxW - labelW - 48);
+    var h = Math.round(fontSize * 1.62);
+    var w = Math.min(labelW + 22 + valueW + 30, maxW);
+    roundRect(ctx, x, y, w, h, h/2);
+    ctx.fillStyle = th.accentSoft;
+    ctx.fill();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = "600 " + fontSize + "px " + FONT;
+    ctx.fillStyle = th.sub;
+    ctx.fillText(label, x + 15, y + h/2 + 1);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x + 15 + labelW + 10, y, Math.max(0, w - labelW - 40), h);
+    ctx.clip();
+    ctx.fillStyle = th.accent;
+    ctx.fillText(value, x + 15 + labelW + 10, y + h/2 + 1);
+    ctx.restore();
+  }
+
+  function renderCard(){
+    var th = THEMES[store.theme] || THEMES.light;
+    if (th.pro && !store.pro) th = THEMES.light;
+
+    var W = 1080, H = 1080, P = 72;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = th.bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(0, 0, W, 8);
+
+    var products = collectProducts();
+    $("#stageCount").textContent = "제품 " + products.length + "개";
+
+    var title = ($("#cardTitle").value || "").trim() || "이 중에 뭐가 나을까";
+    var showDisc = $("#showDisclosure").checked;
+
+    /* 상단 라벨 */
+    var pillText = "쿠팡 파트너스 비교";
+    ctx.font = "600 24px " + FONT;
+    var tw = ctx.measureText(pillText).width;
+    var pillW = tw + 56, pillH = 46;
+    roundRect(ctx, P, P, pillW, pillH, pillH/2);
+    ctx.fillStyle = th.accentSoft;
+    ctx.fill();
+    ctx.fillStyle = th.accent;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(pillText, P + 28, P + pillH/2 + 1);
+
+    /* 제목 */
+    ctx.textBaseline = "top";
+    ctx.font = "800 60px " + FONT;
+    var titleLines = fitLines(title, W - P*2, 2);
+    var ty = P + pillH + 36;
+    ctx.fillStyle = th.ink;
+    titleLines.forEach(function(line){
+      ctx.fillText(line, P, ty);
+      ty += 72;
+    });
+
+    var rowsTop = ty + 26;
+    var n = products.length;
+
+    if (!n) {
+      ctx.fillStyle = th.sub;
+      ctx.font = "500 30px " + FONT;
+      ctx.textAlign = "center";
+      ctx.fillText("왼쪽에 제품을 적으면 카드가 만들어집니다", W/2, 520);
+      ctx.font = "500 26px " + FONT;
+      ctx.fillStyle = th.sub;
+      ctx.fillText("사진은 넣지 않아도 됩니다", W/2, 570);
+      ctx.textAlign = "left";
+      return;
+    }
+
+    var footerH = showDisc ? 112 : 0;
+    var bottom = H - P - footerH;
+    var gap = n >= 3 ? 20 : 22;
+    var rowH = Math.max(148, (bottom - rowsTop - gap*(n-1)) / n);
+
+    products.forEach(function(p, i){
+      var y0 = rowsTop + i*(rowH + gap);
+
+      ctx.save();
+      ctx.shadowColor = th.shadow;
+      ctx.shadowBlur = 26;
+      ctx.shadowOffsetY = 8;
+      roundRect(ctx, P, y0, W - P*2, rowH, 26);
+      ctx.fillStyle = th.card;
+      ctx.fill();
+      ctx.restore();
+
+      roundRect(ctx, P + 0.5, y0 + 0.5, W - P*2 - 1, rowH - 1, 26);
+      ctx.strokeStyle = th.line;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      var padX = n >= 3 ? 26 : 32;
+      var imgSize = Math.max(84, Math.min(rowH - (n >= 3 ? 40 : 56), n >= 3 ? 112 : 184));
+      var imgX = P + padX;
+      var imgY = y0 + (rowH - imgSize)/2;
+      drawThumb(p.img, imgX, imgY, imgSize, i, th);
+
+      var textX = imgX + imgSize + (n >= 3 ? 26 : 32);
+      var right = W - P - padX;
+
+      var nameSize = n >= 3 ? 33 : 41;
+      var priceSize = n >= 3 ? 33 : 44;
+      var benefitSize = n >= 3 ? 23 : 26;
+      var nameLH = Math.round(nameSize * 1.22);
+      var benefitLH = Math.round(benefitSize * 1.42);
+      var chipFont = n >= 3 ? 19 : 21;
+      var chipH = Math.round(chipFont * 1.62);
+
+      var priceText = p.price || "";
+      ctx.font = "800 " + priceSize + "px " + FONT;
+      var priceW = priceText ? ctx.measureText(priceText).width : 0;
+
+      /* 세로 배치 계산 */
+      var hasTarget = !!p.target;
+      var benefitMax = n >= 3 ? 1 : 2;
+      ctx.font = "500 " + benefitSize + "px " + FONT;
+      var benefitLines = p.benefit ? fitLines(p.benefit, right - textX, benefitMax) : [];
+      var blockH = nameLH + (benefitLines.length ? 8 + benefitLines.length*benefitLH : 0) + (hasTarget ? 12 + chipH : 0);
+      var startY = y0 + Math.max(n >= 3 ? 14 : 20, (rowH - blockH)/2);
+
+      /* 제품명 */
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      var nameMax = right - textX - (priceText ? priceW + 26 : 0);
+      ctx.font = "700 " + nameSize + "px " + FONT;
+      var nameLine = fitLines(p.name || ("제품 " + (i+1)), Math.max(120, nameMax), 1)[0];
+      ctx.fillStyle = th.ink;
+      ctx.fillText(nameLine, textX, startY + Math.round((nameLH - nameSize*1.2)/2));
+
+      /* 가격 */
+      if (priceText) {
+        ctx.textAlign = "right";
+        ctx.font = "800 " + priceSize + "px " + FONT;
+        ctx.fillStyle = th.accent;
+        ctx.fillText(priceText, right, startY + Math.round((nameLH - priceSize*1.2)/2));
+        ctx.textAlign = "left";
+      }
+
+      var cursorY = startY + nameLH;
+
+      /* 장점 */
+      if (benefitLines.length) {
+        cursorY += 8;
+        ctx.font = "500 " + benefitSize + "px " + FONT;
+        ctx.fillStyle = th.sub;
+        benefitLines.forEach(function(line){
+          ctx.fillText(line, textX, cursorY);
+          cursorY += benefitLH;
+        });
+      }
+
+      /* 추천 대상 */
+      if (hasTarget) {
+        cursorY += 12;
+        drawChip("이런 분께", p.target, textX, cursorY, th, chipFont, right - textX);
+      }
+    });
+
+    /* 하단 문구 */
+    if (showDisc) {
+      var fy = bottom + 8;
+      ctx.strokeStyle = th.line;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(P, fy);
+      ctx.lineTo(W - P, fy);
+      ctx.stroke();
+
+      var discText = ($("#disclosureText").value || DISC_DEFAULT).trim() || DISC_DEFAULT;
+      ctx.font = "500 22px " + FONT;
+      ctx.fillStyle = th.sub;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      fitLines(discText, W - P*2, 2).forEach(function(line, idx){
+        ctx.fillText(line, P, fy + 22 + idx*32);
+      });
+    }
+  }
+
+  /* 테마 버튼 */
+  function renderThemes(){
+    var box = $("#themes");
+    box.innerHTML = "";
+    Object.keys(THEMES).forEach(function(key){
+      var th = THEMES[key];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "theme" + (store.theme === key ? " active" : "");
+      b.dataset.theme = key;
+      b.innerHTML = '<span class="dot" style="background:' + th.swatch + '"></span>' + th.name +
+        (th.pro ? '<span class="lock">' + (store.pro ? "PRO" : "🔒") + "</span>" : "");
+      b.addEventListener("click", function(){
+        if (th.pro && !store.pro) { openProModal("PRO 전용 배경입니다. 이용권을 열면 바로 쓸 수 있어요."); return; }
+        store.theme = key;
+        save();
+        renderThemes();
+        renderCard();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* 입력 연결 */
+  var cardInputs = ["cardTitle","p1-name","p1-price","p1-benefit","p1-target",
+                    "p2-name","p2-price","p2-benefit","p2-target",
+                    "p3-name","p3-price","p3-benefit","p3-target","disclosureText"];
+  var cardTimer = null;
+  function scheduleRender(){
+    clearTimeout(cardTimer);
+    cardTimer = setTimeout(renderCard, 90);
+  }
+  cardInputs.forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", scheduleRender);
+  });
+  ["p1-price","p2-price","p3-price"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("blur", function(){
+      el.value = priceLabel(el.value);
+      renderCard();
+    });
+    el.addEventListener("focus", function(){
+      var digits = el.value.replace(/[^0-9]/g, "");
+      if (digits) el.value = digits;
+    });
+  });
+
+  $("#disclosureText").addEventListener("input", function(){
+    $("#disclosureField").style.opacity = this.value.trim() ? "1" : "0.5";
+  });
+
+  $("#showDisclosure").addEventListener("change", renderCard);
+
+  images = images || {};
+  $$('input[type="file"][data-img]').forEach(function(input){
+    input.addEventListener("change", function(){
+      var i = input.dataset.img;
+      var file = input.files && input.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { toast("이미지 파일만 넣을 수 있습니다."); return; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        var img = new Image();
+        img.onload = function(){
+          images[i] = img;
+          var thumb = document.querySelector('[data-thumb="' + i + '"]');
+          if (thumb) { thumb.src = img.src; thumb.hidden = false; }
+          var clearBtn = document.querySelector('[data-clear-img="' + i + '"]');
+          if (clearBtn) clearBtn.hidden = false;
+          renderCard();
+          toast("사진을 넣었습니다.");
+        };
+        img.onerror = function(){ toast("사진을 읽지 못했습니다. 다른 파일로 해보세요."); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  $$('[data-clear-img]').forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var i = btn.dataset.clearImg;
+      images[i] = null;
+      var thumb = document.querySelector('[data-thumb="' + i + '"]');
+      if (thumb) { thumb.hidden = true; thumb.removeAttribute("src"); }
+      btn.hidden = true;
+      var input = document.querySelector('input[data-img="' + i + '"]');
+      if (input) input.value = "";
+      renderCard();
+    });
+  });
+
+  $("#btnToggleThird").addEventListener("click", function(){
+    var block = document.querySelector('[data-product="3"]');
+    var willShow = block.hidden;
+    block.hidden = !willShow;
+    this.textContent = willShow ? "제품 2개로 줄이기" : "제품 3개로 늘리기";
+    if (willShow) $("#p3-name").focus();
+    renderCard();
+  });
+
+  $("#btnFillSample").addEventListener("click", function(){
+    $("#cardTitle").value = "청소기, 뭐가 나을까";
+    $("#p1-name").value = "가벼운 무선 청소기";
+    $("#p1-price").value = "12,900원";
+    $("#p1-benefit").value = "1.2kg이라 계단 청소가 편해요";
+    $("#p1-target").value = "원룸";
+    $("#p2-name").value = "흡입력 큰 유선 청소기";
+    $("#p2-price").value = "34,000원";
+    $("#p2-benefit").value = "먼지통이 커서 한 번에 끝나요";
+    $("#p2-target").value = "아이 있는 집";
+    $("#p3-name").value = "핸디형 미니 청소기";
+    $("#p3-price").value = "9,800원";
+    $("#p3-benefit").value = "차량과 키보드 틈새에 좋아요";
+    $("#p3-target").value = "차에서 쓰는 분";
+    renderCard();
+    toast("예시 내용을 채웠습니다.");
+  });
+
+  $("#btnResetCard").addEventListener("click", function(){
+    ["cardTitle","p1-name","p1-price","p1-benefit","p1-target",
+     "p2-name","p2-price","p2-benefit","p2-target",
+     "p3-name","p3-price","p3-benefit","p3-target"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    [1,2,3].forEach(function(i){
+      images[i] = null;
+      var thumb = document.querySelector('[data-thumb="' + i + '"]');
+      if (thumb) { thumb.hidden = true; thumb.removeAttribute("src"); }
+      var clearBtn = document.querySelector('[data-clear-img="' + i + '"]');
+      if (clearBtn) clearBtn.hidden = true;
+    });
+    renderCard();
+  });
+
+  /* ---------- 이용권 ---------- */
+  function updateQuota(){
+    var used = store.downloads.count;
+    var left = Math.max(0, FREE_LIMIT - used);
+    var el = $("#quotaText");
+    if (store.pro) {
+      el.textContent = "PRO 이용 중 · 카드 저장 제한 없음";
+      return;
+    }
+    el.textContent = "오늘 무료 저장 " + FREE_LIMIT + "장 중 " + used + "장 사용 · " + left + "장 남음";
+  }
+
+  function updateProUi(){
+    $("#proPill").hidden = !store.pro;
+    updateQuota();
+    renderThemes();
+  }
+
+  function openProModal(msg){
+    $("#proModal").hidden = false;
+    $("#msg1").textContent = msg || "";
+    $("#msg1").className = "msg";
+    setTimeout(function(){ var i = $("#codeInput"); if (i) i.focus(); }, 60);
+  }
+  function closeProModal(){
+    $("#proModal").hidden = true;
+    $("#codeInput").value = "";
+    $("#msg1").textContent = "";
+  }
+  $("#btnLater").addEventListener("click", closeProModal);
+  $("#proModal").addEventListener("click", function(e){ if (e.target === this) closeProModal(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !$("#proModal").hidden) closeProModal();
+  });
+
+  function redeem(inputEl, msgEl){
+    var v = (inputEl.value || "").trim().toUpperCase();
+    if (!v) {
+      msgEl.textContent = "이용권 코드를 입력해 주세요.";
+      msgEl.className = "msg err";
+      return;
+    }
+    if (PRO_CODES.indexOf(v) === -1) {
+      msgEl.textContent = "코드를 확인해 주세요. 결제 후 받은 코드를 그대로 넣어 주세요.";
+      msgEl.className = "msg err";
+      return;
+    }
+    store.pro = true;
+    store.code = v;
+    save();
+    updateProUi();
+    msgEl.textContent = "PRO가 열렸습니다. 카드 저장 제한이 없어졌어요.";
+    msgEl.className = "msg good";
+    toast("PRO 이용권이 열렸습니다.");
+    setTimeout(closeProModal, 900);
+  }
+
+  $("#btnRedeem").addEventListener("click", function(){ redeem($("#codeInput"), $("#msg1")); });
+  $("#btnRedeem2").addEventListener("click", function(){ redeem($("#codeInput2"), $("#msg2")); });
+  $("#codeInput").addEventListener("keydown", function(e){ if (e.key === "Enter") redeem(this, $("#msg1")); });
+  $("#codeInput2").addEventListener("keydown", function(e){ if (e.key === "Enter") redeem(this, $("#msg2")); });
+
+  /* ---------- 저장 ---------- */
+  function stamp(){
+    var d = new Date();
+    var p = function(n){ return String(n).padStart(2, "0"); };
+    return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  $("#btnDownload").addEventListener("click", function(){
+    var products = collectProducts();
+    if (products.length < 2) {
+      toast("제품을 2개 이상 적어 주세요.");
+      return;
+    }
+    if (!store.pro && store.downloads.count >= FREE_LIMIT) {
+      openProModal("오늘 무료 저장 2장을 다 썼어요. PRO 이용권을 열면 제한 없이 저장할 수 있습니다.");
+      return;
+    }
+    renderCard();
+
+    var url;
+    try { url = canvas.toDataURL("image/png"); }
+    catch (e) { toast("이미지를 만들지 못했습니다. 사진을 뺀 뒤 다시 시도해 주세요."); return; }
+
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "비교카드_" + stamp() + ".png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    if (!store.pro) {
+      store.downloads.count += 1;
+      save();
+      updateQuota();
+      var left = FREE_LIMIT - store.downloads.count;
+      toast(left > 0 ? "저장했습니다. 오늘 " + left + "장 남았습니다." : "저장했습니다. 오늘 무료 2장을 다 썼습니다.");
+    } else {
+      toast("저장했습니다.");
+    }
+  });
+
+  /* ---------- 시작 ---------- */
+  function boot(){
+    var hash = (location.hash || "").replace("#", "");
+    if (hash === "card" || hash === "pro") setTab(hash);
+    updateProUi();
+    renderThemes();
+    renderCard();
+    runCheck();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function(){ renderCard(); });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
